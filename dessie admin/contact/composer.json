@@ -1,0 +1,7 @@
+{
+  "phpmailer/phpmailer": "~6.0",
+  "require": {
+    "phpmailer/phpmailer": "^6.6",
+    "twbs/bootstrap": "5.2.2"
+  }
+}

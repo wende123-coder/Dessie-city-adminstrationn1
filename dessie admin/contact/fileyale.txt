@@ -1,0 +1,7 @@
+<ul>
+	<li>Name<input type="text" name="text" name="Name"></li>
+<li>Email<input type='text' name='text1'/></li>
+<li>Pssword<input type="password" name="pass"></li><br>
+<li class="submit"><input type="submit" name="submit" value="Submit" onclick="ValidateEmail(document.form1.text1)"/></li>
+<li>&nbsp;</li>
+</ul>
