@@ -32,7 +32,7 @@ else{
 }
 
 // check all fields are valid or not
-if( $emailErr==1 && $passErr==1)
+if( $emailErr===true && $passErr===true)
 {
  
    //legal input values
@@ -71,9 +71,9 @@ function login($db,$email,$password){
     $run_user= mysqli_query($db,$check_user);
     if(mysqli_num_rows($run_user)>0)
      {
-      session_start();
       $_SESSION['email']=$email;
       header("location:dashboard.php");
+      exit;
      }else
      {
       return "Your Password is wrong";

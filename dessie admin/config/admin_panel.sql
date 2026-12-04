@@ -169,17 +169,18 @@ INSERT INTO `contact_email` (`id`, `email`) VALUES
 -- Table structure for table `contact_form_email`
 --
 
-CREATE TABLE `contact_email` (
-  `id` int(10) NOT NULL,
+CREATE TABLE IF NOT EXISTS `contact_form_email` (
+  `id` int(10) NOT NULL AUTO_INCREMENT,
   `email` varchar(255) NOT NULL,
-  `date` varchar(255) NOT NULL
+  `date` varchar(255) NOT NULL,
+  PRIMARY KEY (`id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=latin1;
 
 --
 -- Dumping data for table `contact_form_email`
 --
 
-INSERT INTO `contact_form_email` (`id`, `email`, 'date') VALUES
+INSERT INTO `contact_form_email` (`id`, `email`, `date`) VALUES
 (1, 'youremail@gmail.com', '1992343');
 
 -- --------------------------------------------------------

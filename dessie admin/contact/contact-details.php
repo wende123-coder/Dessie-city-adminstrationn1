@@ -1,49 +1,34 @@
 <br><br>
 <?php
 require_once('db.php');
+$vacancyMsg = '';
 if(isset($_POST['sendtovaccancy'])){
-	
-	
-	$typeofvacancy=$_POST['typeofvacancy'];
-	$needsofemploy=$_POST['needsofemploy'];
-	$criteria= $_POST['criteria'];
-	$date=$_POST['date'];
-	// $photophotoname=basename($_FILES["photo"]["name"]);;
-	//$photolocation="./photo/";//=$_POST['photolocation'];
-	// $filename=basename($_FILES["file"]["name"]);
-	// $filelocation="C:/xampp/htdocs/Dessie city adminstration/dessie admin/contact/file/";//=$_POST['filelocation'];
+    $typeofvacancy = trim($_POST['typeofvacancy']);
+    $needsofemploy = trim($_POST['needsofemploy']);
+    $criteria      = trim($_POST['criteria']);
+    $date          = trim($_POST['date']);
 
-	// echo "name: $fullnme<br> phone:$phone <br> email: $email <br> ;
-	// if($_FILES['file']['name'] !="" )
-	// {
-	// 	if(move_uploaded_file($_FILES["file"]["tmp_name"], $filelocation.$filename) ){ }
-	// 	else echo ( "Could not copy file!" );
-	// }
-	// else
-	// {
-	// 	die( "No file specified!" );
-	// }
-
-	$sql = "INSERT INTO vacancy( typeofvacancy, needsofemploy, Criteria, date) 
-	VALUES ('$typeofvacancy','$needsofemploy','$criteria', '$date')";
-if($con->query($sql)=== TRUE)
-{
-// echo "Added to database";
+    if(!empty($typeofvacancy) && !empty($needsofemploy) && !empty($criteria) && !empty($date)){
+        $stmt = $con->prepare("INSERT INTO vacancy(typeofvacancy, needsofemploy, Criteria, date) VALUES (?, ?, ?, ?)");
+        if($stmt){
+            $stmt->bind_param("ssss", $typeofvacancy, $needsofemploy, $criteria, $date);
+            if($stmt->execute()){
+                $vacancyMsg = "<div class='alert alert-success'>Vacancy announcement saved successfully.</div>";
+            } else {
+                $vacancyMsg = "<div class='alert alert-danger'>Error saving vacancy: " . htmlspecialchars($stmt->error) . "</div>";
+            }
+            $stmt->close();
+        }
+    } else {
+        $vacancyMsg = "<div class='alert alert-warning'>All fields are required.</div>";
+    }
 }
- else{
-//  echo "something went wrong";
-
-}
-
-}
-else{
-	// echo "no submite" ;
- }
 ?>
-	<form name="frmContact" id="" frmContact="" method="post" enctype="multipart/form-data">
+	<form name="frmContact" id="frmVacancy" method="post" action="<?php echo htmlspecialchars($_SERVER['REQUEST_URI']); ?>" enctype="multipart/form-data">
+	<?php echo $vacancyMsg; ?>
 	<div class="row">
 		<div class="col">
-			<h4>New Announcemnt for Vaccancy</h4>
+			<h4>New Announcement for Vacancy</h4>
 		</div>
 		<div class="col">
 		</div>
@@ -52,14 +37,14 @@ else{
 	<div class="row">
 		<div class="col">
 			<div class="form-group">
-				<label>types of vaccancy</label>
-				<input type="text" name="typeofvacancy" class="form-control" value="" id="typeofvacancy">
+				<label>Type of Vacancy</label>
+				<input type="text" name="typeofvacancy" class="form-control" value="" id="typeofvacancy" placeholder="e.g. Engineer, Teacher">
 			</div>
 		</div>
 		<div class="col">
 			<div class="form-group">
-				<label>needs of employ</label>
-				<input type="text" name="needsofemploy" class="form-control" value=""id="needsofemploy">
+				<label>Number of Employees Needed</label>
+				<input type="number" name="needsofemploy" class="form-control" value="" id="needsofemploy" min="1">
 			</div>
 		</div>
 
@@ -67,21 +52,21 @@ else{
 		<div class="row">
 		<div class="col">
 			<div class="form-group">
-				<label>criteria</label>
-				<input type="text" name="criteria" class="form-control" value="" id="criteria">
+				<label>Criteria / Requirements</label>
+				<input type="text" name="criteria" class="form-control" value="" id="criteria" placeholder="Qualifications required">
 			</div>
 		</div>
 		<div class="col">
 			<div class="form-group">
-				<label>Date</label>
-				<input type="text" name="date" class="form-control" value=""id="date">
+				<label>Deadline Date</label>
+				<input type="date" name="date" class="form-control" value="" id="date">
 			</div>
 		</div>
 
 	</div>
 		<div class="row">
 		<div class="col">
-			<input class="button" type="submit" name="sendtovaccancy" value="send to vaccancy">
+			<input class="btn btn-secondary" type="submit" name="sendtovaccancy" value="Post Vacancy">
 		</div>
 	</div>
 </form>

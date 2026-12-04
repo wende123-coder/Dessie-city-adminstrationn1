@@ -25,7 +25,7 @@ if(!empty($_GET['id']) && !empty($_GET['name']) && $_GET['name']=='color_setting
 
     $tableName=$_GET['name']; 
     $id= $_GET['id'];
-  echo "hh";
+  echo "";
   $updateData=update_data($data,$tableName, $id);
    if($updateData){
     echo "<span class='success'>colors was updated sucessfully</span>";
@@ -138,27 +138,30 @@ if(!empty($_GET['id']) && !empty($_GET['name']) && $_GET['name']=='home_content'
 
 // ======== change password ===========//
 if(!empty($_GET['name']) && $_GET['name']=='change_password'){
-    $old=md5($_POST['password']);
-    $new=md5($_POST['new_password']);
-    if(!empty($old) && !empty($new))
+    $old = md5($_POST['password']);
+    $new = md5($_POST['new_password']);
+    if(!empty($_POST['password']) && !empty($_POST['new_password']))
     {
-      $query="SELECT password FROM admin_profile WHERE password='$old'";
-      $result=$conn->query($query);
-      if($result->num_rows >0)
+      $safeOld = $db->real_escape_string($old);
+      $query = "SELECT id FROM admin_profile WHERE password='$safeOld'";
+      $result = $conn->query($query);
+      if($result->num_rows > 0)
       {
-         $updateq="UPDATE admins SET password='$new' WHERE password='$old'";
-         $run= $conn->query($updateq);
+         $safeNew  = $db->real_escape_string($new);
+         $updateq  = "UPDATE admin_profile SET password='$safeNew' WHERE password='$safeOld'";
+         $run = $conn->query($updateq);
          if($run){
-          echo "<span class='success'>your password was changed successfully</span>";
-
+          echo "<span class='success'>Your password was changed successfully</span>";
+         } else {
+          echo "<span class='fail'>Error updating password</span>";
          }
 
       }else{
-        echo "<span class='fail'>Old password is not exist</span>";
+        echo "<span class='fail'>Old password is incorrect</span>";
       }
 
     }else{
-      echo "<span class='fail'>all fields are required</span>";
+      echo "<span class='fail'>All fields are required</span>";
     }
   }
 

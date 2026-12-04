@@ -223,7 +223,7 @@ body{
 												new google.translate.TranslateElement("google_translate_element");
 											}
 										</script>
-										<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+										<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 									</a>
 									<input type="text" name="search" placeholder="Search....">
@@ -267,90 +267,44 @@ body{
 		<?php
 require_once('db.php');
 
+// Delete is admin-only; remove the delete column from the public vacancy list
+// (kept only for reference — no delete button is shown to public users)
 
-
-if(isset($_GET['delete'])=="true"){
-
-
-	$sql = "DELETE FROM service2 WHERE id=".$_GET['id'];
-
-	if (mysqli_query($con, $sql)) {
-	//   echo "Record deleted successfully";
-	} else {
-	//   echo "Error deleting record: " . mysqli_error($con);
-	}
-}
-
-if(isset($_POST['sendtovaccancy'])){
-
-
-	$typeofvacancy = $_POST['typeofvaccancy'];
-	$needsofemploy = $_POST['needsofemploy'];
-	$rule   = $_POST['rule'];
-	$time =$_POST['time'];
-	$photo   = $_POST['photo'];
-	$file   = $_POST['file'];
-
-	// echo "name: $fullnme<br> phone:$phone <br> email: $email <br> ;
-
-
-	$sql = "INSERT INTO service2(typeofvacancy,needsofemploy,rule, time,photo,file)
-	VALUES ('$typeofvacancy','$needsofemploy','$rule', '$time','$photo','$file')";
-
-	// echo $sql;
-if($con->query($sql)=== TRUE)
-{
-// echo "Added to database";
-}
- else{
-//  echo "something went wrong";
-
-}}
-else{
-	// echo "no submite" ;
- }
-
- 	?>
+?>
 
 <div class="content-box">
 
-	<h2 class="vc">New Vaccancy Announcemnt</h2>
+	<h2 class="vc">Vacancy Announcements</h2>
 	<br>
 	<div class="table-responsive">
 		<table class="table">
 			<tr>
 				<th>S.N</th>
-				<th>Types of vacancy</th>
-				<th>Needs of employs</th>
+				<th>Type of Vacancy</th>
+				<th>Employees Needed</th>
 				<th>Criteria</th>
-				<th>Registration Date</th>
-
-
+				<th>Deadline Date</th>
 			</tr>
 			<?php
   $sql1="SELECT * FROM vacancy ORDER BY date DESC";
   $res1= $con->query($sql1);
-  if($res1->num_rows>0)
+  if($res1 && $res1->num_rows>0)
   {$i=1;
    while($data=$res1->fetch_assoc()){
    	?>
    	<tr>
    		<td><?php echo $i; ?></td>
-   		<td><?php echo $data['typeofvacancy']; ?></td>
-   		<td><?php echo $data['needsofemploy']; ?></td>
-   		<td><?php echo $data['criteria']; ?></td>
-		<td><?php echo $data['date']; ?></td>
-
-
-   		<td><a href="vaccancy.php?cat=contact&subcat=contact-details&id=& delete=true" class="text-danger delete"  name="contacts" id=""><i class='far fa-trash-alt'></i></a></td>
+   		<td><?php echo htmlspecialchars($data['typeofvacancy']); ?></td>
+   		<td><?php echo htmlspecialchars($data['needsofemploy']); ?></td>
+   		<td><?php echo htmlspecialchars($data['Criteria']); ?></td>
+		<td><?php echo htmlspecialchars($data['date']); ?></td>
    	</tr>
    	<?php
    $i++;}
 }else{
-
 ?>
 <tr>
-	<td colspan="6">No Message</td>
+	<td colspan="5">No vacancy announcements at this time.</td>
 </tr>
 <?php } ?>
 		</table>

@@ -1,15 +1,13 @@
-<!-- <br><br>
-
-<div class="content-box">
-
-	=========form start============-->
-	<br><br>
+<!-- scheduling and email notification page -->
 <?php
+// session already started by dashboard.php when loaded via include; start only if accessed directly
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once('db.php');
-if(isset($_GET['delete'])=="true"){
-
-
-	$sql = "DELETE FROM list_of_scheduled WHERE id=".$_GET['id'];
+if(isset($_GET['delete']) && $_GET['delete'] === "true" && !empty($_GET['id'])){
+	$delId = (int)$_GET['id'];
+	$sql = "DELETE FROM list_of_scheduled WHERE id=" . $delId;
 
 	if (mysqli_query($con, $sql)) {
 	//   echo "Record deleted successfully";
@@ -18,27 +16,20 @@ if(isset($_GET['delete'])=="true"){
 	}
 }
 if(isset($_POST['save'])){
+    $name  = trim($_POST['name']);
+    $email = trim($_POST['email']);
+    $date  = trim($_POST['date']);
+    $time  = trim($_POST['time']);
 
-
-	$name=$_POST['name'];
-	$email=$_POST['email'];
-	$date=$_POST['date'];
-	$time=$_POST['time'];
-	$sql = "INSERT INTO list_of_scheduled( name, email, date, time)
-	VALUES ('$name', '$email', '$date', '$time')";
-if($con->query($sql)=== TRUE)
-{
-// echo "Added to database";
+    if(!empty($name) && !empty($email) && !empty($date) && !empty($time)){
+        $stmt = $con->prepare("INSERT INTO list_of_scheduled(name, email, date, time) VALUES (?, ?, ?, ?)");
+        if($stmt){
+            $stmt->bind_param("ssss", $name, $email, $date, $time);
+            $stmt->execute();
+            $stmt->close();
+        }
+    }
 }
- else{
-//  echo "something went wrong";
-
-}
-
-}
-else{
-	// echo "no submite" ;
- }
 ?>
 
 	<h4>Scheduling clients</h4>
@@ -58,13 +49,11 @@ else{
 			</div>
 			<div class="form-group">
 				<label>Date</label>
-				<input type="text" name="date" class="form-control" value="">
-
+				<input type="date" name="date" class="form-control" value="">
 			</div>
 			<div class="form-group">
 				<label>Time</label>
-				<input type="text" name="time" class="form-control" value="">
-
+				<input type="time" name="time" class="form-control" value="">
 			</div>
 			<div class="form-group">
 				<button class="btn btn-secondary" name="save">Save</button>
@@ -91,12 +80,12 @@ else{
    	?>
    	<tr>
    		<td><?php echo $i; ?></td>
-   		<td><?php echo $data['name']; ?></td>
-		   <td><?php echo $data['email']; ?></td>
-		 <td><?php echo $data['date']; ?></td>
-		 <td><?php echo $data['time']; ?></td>
+   		<td><?php echo htmlspecialchars($data['name']); ?></td>
+		   <td><?php echo htmlspecialchars($data['email']); ?></td>
+		 <td><?php echo htmlspecialchars($data['date']); ?></td>
+		 <td><?php echo htmlspecialchars($data['time']); ?></td>
 
-		<td ><a   href="dashboard.php?cat=contact&subcat=contact-email&id=<?php echo $data['id']; ?>& delete=true" class="text-danger delete btn" menu="header_menu" name="categories" id=""><i class='far fa-trash-alt'></i></a></td>
+		<td><a href="dashboard.php?cat=contact&subcat=contact-email&id=<?php echo $data['id']; ?>&delete=true" class="text-danger delete btn" menu="header_menu" name="list_of_scheduled" id="<?php echo $data['id']; ?>"><i class='far fa-trash-alt'></i></a></td>
 	</tr>
    	<?php
    $i++;}

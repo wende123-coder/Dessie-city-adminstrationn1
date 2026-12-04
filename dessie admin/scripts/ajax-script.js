@@ -87,7 +87,7 @@ $(document).on('submit','#updateForm',function(e){
 
 // ============= delete data from database============= //
 $(document).on('click','.delete',function(e){
-     
+     e.preventDefault();
      var el=$(this);
      var id=$(this).attr('id');
      var name = $(this).attr('name');
@@ -95,7 +95,8 @@ $(document).on('click','.delete',function(e){
      if ($('#confirmBox').css("display") == "none") {
       $('#confirmBox').fadeIn();
    
-      $('#confirmBox').find('button').on('click', function(){
+      // Remove any previously bound handlers before adding a fresh one
+      $('#confirmBox').find('button').off('click').on('click', function(){
       
          if($(this).val()==1){
 

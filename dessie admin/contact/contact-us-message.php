@@ -3,10 +3,9 @@ require_once('db.php');
 
 
 
-if(isset($_GET['delete'])=="true"){
-
-
-	$sql = "DELETE FROM service2 WHERE id=".$_GET['id'];
+if(isset($_GET['delete']) && $_GET['delete'] === "true" && !empty($_GET['id'])){
+	$id = (int)$_GET['id'];
+	$sql = "DELETE FROM service2 WHERE id=" . $id;
 
 	if (mysqli_query($con, $sql)) {
 	//   echo "Record deleted successfully";
@@ -94,12 +93,12 @@ else{
    	?>
    	<tr>
    		<td><?php echo $i; ?></td>
-   		<td><?php echo $data['fullname']; ?></td>
-   		<td><?php echo $data['email']; ?></td>
-   		<td><?php echo $data['phone']; ?></td>
-		<td><?php echo $data['subject']; ?></td>
-   		<td><?php echo $data['message']; ?></td>
-   		<td><a href="dashboard.php?cat=contact&subcat=contact-us-message&id=<?php echo $data['id']; ?>& delete=true" class="text-danger delete"  name="contacts" id=""><i class='far fa-trash-alt'></i></a></td>
+   		<td><?php echo htmlspecialchars($data['fullname']); ?></td>
+   		<td><?php echo htmlspecialchars($data['email']); ?></td>
+   		<td><?php echo htmlspecialchars($data['phone']); ?></td>
+		<td><?php echo htmlspecialchars($data['subject']); ?></td>
+   		<td><?php echo htmlspecialchars($data['message']); ?></td>
+   		<td><a href="dashboard.php?cat=contact&subcat=contact-us-message&id=<?php echo $data['id']; ?>&delete=true" class="text-danger delete" name="service2" id="<?php echo $data['id']; ?>"><i class='far fa-trash-alt'></i></a></td>
    	</tr>
    	<?php
    $i++;}

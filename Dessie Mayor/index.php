@@ -67,9 +67,6 @@
     </head>
 
 	<body>
-    </head>
-
-	<body>
 	<!-- <div id="loader-wrapper">
         <div id="loader"></div>
 
@@ -218,7 +215,7 @@
 );
 												}
 											</script>
-											<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+											<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 										</a>
 

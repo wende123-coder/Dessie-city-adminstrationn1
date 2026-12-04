@@ -1,10 +1,10 @@
 <?php
 session_start();
-$email_address= $_SESSION['email'];
+$email_address = !empty($_SESSION['email']) ? $_SESSION['email'] : '';
 include('config/database.php');
-if(empty($email_address))
-{
-  header("location:index.php");
+if (empty($email_address)) {
+    header("location:index.php");
+    exit;
 }
 
 // 
@@ -31,15 +31,12 @@ if(empty($email_address))
 
 </head>
 <body>
-<!-- <?php
-
-include('partials/header.php');
- ?> -->
+<?php include('partials/header.php'); ?>
  <div id="confirmBox">
   <p>Are You Sure to Delete ?</p>
   <button value="1" >Yes</button><button value="0">No</button>
  </div>
-<div id="alertBox">mhvmbvbm</div>
+<div id="alertBox"></div>
 <div class="container-fluid">
   <div class="row">
       <div class="col-sm-2">
@@ -54,27 +51,36 @@ include('partials/header.php');
         
         if(!empty($cat) && !empty($subcat)){
           
-            
-            $sub=explode('-', $subcat);
-if($sub[0]=='add')
-{
-           $val=[];
-          foreach ($sub as $key => $value) {
-            if($value==$sub[0])
-            {
-             continue;
+          // Sanitise to prevent path traversal
+          $cat    = preg_replace('/[^a-zA-Z0-9\-_]/', '', $cat);
+          $subcat = preg_replace('/[^a-zA-Z0-9\-_]/', '', $subcat);
+
+          $allowedCats = ['contact','website-setting','website-content','website-admin','setting'];
+          if (!in_array($cat, $allowedCats)) {
+            echo "<div class='alert alert-danger'>Access denied.</div>";
+          } else {
+            $sub = explode('-', $subcat);
+            if($sub[0]=='add'){
+              $val = [];
+              foreach ($sub as $key => $value) {
+                if($value == $sub[0]) continue;
+                $val[] = $value;
+              }
+              $filePath = $cat."/".implode('-',$val).".php";
+            } else {
+              $filePath = $cat."/".$subcat.".php";
             }
-            $val[]=$value;
-            
-         }
-        
-      include($cat."/".implode('-',$val).".php");   
- }else{
-  include($cat."/".$subcat.".php");
- }
+            $resolved    = realpath($filePath);
+            $projectRoot = realpath(__DIR__);
+            if($resolved && strpos($resolved, $projectRoot) === 0 && file_exists($resolved)){
+              include($resolved);
+            } else {
+              echo "<div class='alert alert-warning'>Page not found: ".htmlspecialchars($subcat)."</div>";
+            }
+          }
  
         }else{
-            echo" <marquee ><h1 class='text-success text-center'>Welcome To Dessie Mayor's of Admin Panel</h1></marquee>";
+             echo "<h1 class='text-success text-center mt-4'>Welcome To Dessie Mayor&rsquo;s Admin Panel</h1>";
            
         }
 
@@ -89,7 +95,6 @@ if($sub[0]=='add')
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
   <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
-  <script src='https://kit.fontawesome.com/a076d05399.js'></script>
 <script type="text/javascript" src="scripts/ajax-script.js">
   
 </script>

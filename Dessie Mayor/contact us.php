@@ -70,9 +70,6 @@ img {
     </head>
 
 	<body>
-    </head>
-
-	<body>
 		<!--[if lte IE 9]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
         <![endif]-->
@@ -223,7 +220,7 @@ img {
 													new google.translate.TranslateElement("google_translate_element");
 												}
 											</script>
-											<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+											<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 										</a>
 										<input type="text" name="search" placeholder="Search....">
@@ -315,46 +312,36 @@ img {
 
 require_once('db.php');
 
+$contactMsg = '';
 if(isset($_POST['submitForm'])){
+    $fullname = trim($_POST['fullname']);
+    $phone    = trim($_POST['phone']);
+    $email    = trim($_POST['email']);
+    $subject  = trim($_POST['subject']);
+    $message  = trim($_POST['message']);
 
-$fullname=$_POST['fullname'];
-$phone=$_POST['phone'];
-$email=$_POST['email'];
-$subject=$_POST['subject'];
-$message=$_POST['message'];
-
-// echo "name: $fullnme<br> phone:$phone <br> email: $email <br> ;
-
-
-$sql = "INSERT INTO service2(fullname, phone, email, subject, message)
-VALUES ('$fullname','$phone','$email','$subject','$message')";
-
-// echo $sql;
-if($con->query($sql)=== TRUE)
-{
-function function_alert($message) {
-
-// Display the alert box
-echo "<script>alert('$message');</script>";
-}
-
-
-// Function call
-function_alert("successfully sent");
-}
-else{
-//  echo "something went wrong";
-
-}}
-else{
-// echo "no submite" ;
+    if(!empty($fullname) && !empty($phone) && !empty($email) && !empty($subject) && !empty($message)){
+        $stmt = $con->prepare("INSERT INTO service2(fullname, phone, email, subject, message) VALUES (?, ?, ?, ?, ?)");
+        if($stmt){
+            $stmt->bind_param("sssss", $fullname, $phone, $email, $subject, $message);
+            if($stmt->execute()){
+                $contactMsg = "<div class='alert alert-success' style='margin-top:10px'>Your message was sent successfully. We will get back to you soon.</div>";
+            } else {
+                $contactMsg = "<div class='alert alert-danger' style='margin-top:10px'>Error sending message. Please try again.</div>";
+            }
+            $stmt->close();
+        }
+    } else {
+        $contactMsg = "<div class='alert alert-warning' style='margin-top:10px'>All fields are required.</div>";
+    }
 }
 
 ?>
 
-<form name="frmContact" id="" frmContact="" method="post"
+<form name="frmContact" id="contactForm" method="post"
 action="contact us.php" enctype="multipart/form-data"
     onsubmit="return validateContactForm()">
+	<?php echo $contactMsg; ?>
 	<div class="foot-menu pull-right">
     <div class="input-row">
         <label for="fullname" style="padding-top: 20px;">Name</label> <span

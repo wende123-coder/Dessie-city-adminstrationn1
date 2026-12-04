@@ -220,7 +220,7 @@ img {
 													new google.translate.TranslateElement("google_translate_element");
 												}
 											</script>
-											<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+											<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 										</a>
 										<input type="text" name="search" placeholder="Search....">

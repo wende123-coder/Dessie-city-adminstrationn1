@@ -69,9 +69,6 @@ img {
     </head>
 
 	<body>
-    </head>
-
-	<body>
 		<!--[if lte IE 9]>
             <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience and security.</p>
         <![endif]-->
@@ -222,7 +219,7 @@ img {
 													new google.translate.TranslateElement("google_translate_element");
 												}
 											</script>
-											<script src="http://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+											<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 										</a>
 										<input type="text" name="search" placeholder="Search....">

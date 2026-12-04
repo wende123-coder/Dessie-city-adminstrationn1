@@ -1,0 +1,128 @@
+/* ===== Navbar ===== */
+.menu { padding: 0 15px; }
+.nav li a { color: white; margin-top: 5px; }
+
+/* ===== Sidebar ===== */
+.sidebar {
+  background-color: #6c757d !important;
+  min-height: 100vh;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 16%;
+  overflow-y: auto;
+  padding-top: 60px;
+  z-index: 100;
+}
+.sidebar .sidebar-list { padding: 10px; }
+.sidebar .navbar-nav li a { color: white; border-bottom: 1px solid #959696; }
+
+/* ===== Main content ===== */
+#dynamic-page { padding: 15px; }
+
+/* ===== Forms ===== */
+.content-box { width: 98%; border: 1px solid lightgray; padding: 30px 40px; }
+
+/* ===== Alert / feedback ===== */
+#alertBox {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  min-width: 280px;
+  text-align: center;
+}
+#alertBox .success {
+  box-shadow: 0px 0px 15px #00000042;
+  color: white;
+  background: #28a745;
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 4px;
+}
+#alertBox .fail {
+  box-shadow: 0px 0px 15px #00000042;
+  color: white;
+  background: #dc3545;
+  padding: 10px 20px;
+  font-size: 15px;
+  border-radius: 4px;
+}
+
+/* ===== Confirm box ===== */
+#confirmBox {
+  position: fixed;
+  left: 50%;
+  top: 120px;
+  transform: translateX(-50%);
+  background: white;
+  box-shadow: 0px 0px 20px #0000003b;
+  z-index: 1000;
+  padding: 20px;
+  width: 320px;
+  text-align: center;
+  display: none;
+  border-radius: 6px;
+}
+#confirmBox p { color: #dc3545; font-size: 18px; margin-bottom: 15px; }
+#confirmBox button {
+  border: 0;
+  margin: 5px 10px;
+  padding: 6px 28px;
+  background: #dc3545;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+#confirmBox button:last-child { background: #6c757d; }
+
+/* ===== Accordion sidebar menu ===== */
+.accordion-content { color: white; border-bottom: 1px solid #959696; position: relative; }
+.accordion-content .title {
+  margin: 10px 0;
+  font-weight: normal;
+  padding: 0;
+  cursor: pointer;
+  font-size: 15px;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.accordion-content.hide .title::after {
+  content: "\f107"; /* fa-angle-down */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 14px;
+}
+.accordion-content.show .title::after {
+  content: "\f106"; /* fa-angle-up */
+  font-family: "Font Awesome 5 Free";
+  font-weight: 900;
+  font-size: 14px;
+}
+.accordion-content.show .description { display: block; }
+.accordion-content.hide .description { display: none; }
+.accordion-content .description {
+  color: #4f4f4f;
+  cursor: pointer;
+  padding: 5px 5px 5px 20px;
+  outline: none;
+  font-size: 14px;
+  margin: 4px 0;
+}
+.description li a,
+.sidebar .description.navbar-nav li a {
+  color: #cccccc;
+  position: relative;
+  left: -5px;
+  margin-bottom: 8px;
+  padding: 0;
+  border-bottom: 0 !important;
+}
+.sidebar-list i { font-size: 15px; }
+
+/* ===== Toggle button ===== */
+.okbuttton { cursor: pointer; display: block; padding: 4px 8px; color: #333; }
